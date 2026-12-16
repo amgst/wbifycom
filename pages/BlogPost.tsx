@@ -224,7 +224,8 @@ const BlogPost: React.FC = () => {
                             <ReactMarkdown
                                 remarkPlugins={[remarkGfm]}
                                 components={{
-                                    h1: ({node, ...props}) => <h1 className="text-4xl font-bold text-slate-900 mb-6 mt-12 pb-4 border-b border-gray-200" {...props} />,
+                                    // The page title is the only h1; a "#" heading inside the post shows the same way but as h2.
+                                    h1: ({node, ...props}) => <h2 className="text-4xl font-bold text-slate-900 mb-6 mt-12 pb-4 border-b border-gray-200" {...props} />,
                                     h2: ({node, children, ...props}) => (
                                         <h2 id={slugifyHeading(String(children).trim())} className="scroll-mt-28 text-3xl font-bold text-slate-800 mb-4 mt-10" {...props}>
                                             {children}
