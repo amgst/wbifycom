@@ -57,6 +57,11 @@ export default defineConfig(({ mode, isSsrBuild }) => {
         'import.meta.env.VITE_FIREBASE_APP_ID': JSON.stringify(env.VITE_FIREBASE_APP_ID || env.FIREBASE_APP_ID),
         'import.meta.env.VITE_GOOGLE_CLIENT_ID': JSON.stringify(env.VITE_GOOGLE_CLIENT_ID || env.GOOGLE_CLIENT_ID),
       },
+      ssr: {
+        // CommonJS packages that Node can't import by name from the
+        // prerender bundle; bundle them in instead.
+        noExternal: ['react-helmet-async', 'react-google-recaptcha', 'react-async-script'],
+      },
       resolve: {
         alias: {
           '@': path.resolve(__dirname, '.'),
