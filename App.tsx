@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
+import HomePreview from './pages/HomePreview';
 import Services from './pages/Services';
 import ServiceDetail from './pages/ServiceDetail';
 import Contact from './pages/Contact';
@@ -78,6 +79,8 @@ const AppContent: React.FC = () => {
         <PageWrapper>
           <Routes>
             <Route path="/" element={<Home />} />
+            {/* Preview of the proposed homepage: noindex, not prerendered, not in the sitemap */}
+            <Route path="/home-preview" element={<HomePreview />} />
             <Route path="/services" element={<Services />} />
             <Route path="/service/:id" element={<ServiceDetail />} />
             <Route path="/contact" element={<Contact />} />

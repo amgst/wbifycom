@@ -2,7 +2,11 @@ import React from 'react';
 import { Star, Quote } from 'lucide-react';
 import { getPublishedTestimonials, Testimonial } from '../lib/testimonialsService';
 
-const Testimonials: React.FC = () => {
+interface TestimonialsProps {
+    title?: string;
+}
+
+const Testimonials: React.FC<TestimonialsProps> = ({ title = 'Trusted by Australian Businesses' }) => {
     const [testimonials, setTestimonials] = React.useState<Testimonial[]>([]);
     const [isLoading, setIsLoading] = React.useState(true);
 
@@ -20,7 +24,7 @@ const Testimonials: React.FC = () => {
         <section className="py-24 bg-slate-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center mb-16">
-                    <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Trusted by Australian Businesses</h2>
+                    <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">{title}</h2>
                     <p className="text-xl text-gray-500 max-w-2xl mx-auto">
                         Don't just take our word for it. Here's what our clients say about working with Wbify.
                     </p>
