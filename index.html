@@ -4,27 +4,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="wbify Creative Studio - Expert Shopify & Web Services. Professional web development, design, and digital marketing services." />
   <meta name="author" content="wbify Creative Studio" />
   <meta name="theme-color" content="#0f172a" />
   <link rel="icon" type="image/png" href="/favicon.png" />
-  <title>wbify Creative Studio | Expert Shopify & Web Services</title>
-
   <!--
-    Per-route canonical, og:url/title/description and twitter:url/title/description
-    are injected by the shared <SEO> component (react-helmet-async) on each page.
-    Only generic, site-wide fallbacks are kept here so they aren't wrongly applied
-    to every route. og:image/twitter:image point to favicon.png as a placeholder
-    until a proper 1200x630 og-image.jpg is added (see SEO report).
+    Page-specific tags. scripts/prerender.js replaces everything between the
+    seo:start and seo:end markers with each route's own title, description,
+    canonical, Open Graph and structured data (from the page's <SEO> component).
+    The generic tags below stay only on fallback shells.
   -->
-  <!-- Open Graph / Facebook (generic fallback) -->
+  <!--seo:start-->
+  <title>wbify Creative Studio | Expert Shopify & Web Services</title>
+  <meta name="description" content="wbify Creative Studio - Expert Shopify & Web Services. Professional web development, design, and digital marketing services." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="wbify Creative Studio" />
-  <meta property="og:image" content="https://www.wbify.com/favicon.png" />
-
-  <!-- Twitter (generic fallback) -->
-  <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:image" content="https://www.wbify.com/favicon.png" />
+  <meta property="og:image" content="https://www.wbify.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.wbify.com/og-image.png" />
+  <!--seo:end-->
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -49,6 +46,11 @@
           "logo": {
             "@type": "ImageObject",
             "url": "https://www.wbify.com/favicon.png"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "email": "admin@wbify.com"
           }
         }
       ]
@@ -66,7 +68,7 @@
 </head>
 
 <body class="bg-white text-slate-900 antialiased">
-  <div id="root">
+  <div id="root"><!--app:start-->
     <header style="padding: 32px 20px; max-width: 1120px; margin: 0 auto;">
       <div style="margin: 0 0 16px; font-size: 32px; line-height: 1.15; font-weight: bold;">
         wbify Creative Studio — Expert Shopify &amp; Custom Web Services
@@ -96,31 +98,8 @@
         </ul>
       </nav>
     </header>
-  </div>
-  <noscript>
-    <div style="padding: 20px; font-family: sans-serif;">
-      <h1>wbify Creative Studio</h1>
-      <p>Please enable JavaScript to view the full site experience.</p>
-      <nav>
-        <h2>Site Navigation</h2>
-        <ul>
-          <li><a href="https://www.wbify.com/">Home</a></li>
-          <li><a href="https://www.wbify.com/services">Services</a></li>
-          <li><a href="https://www.wbify.com/shopify">Shopify Solutions</a></li>
-          <li><a href="https://www.wbify.com/web-dev">Custom Web Development</a></li>
-          <li><a href="https://www.wbify.com/graphics">Graphics & Branding</a></li>
-          <li><a href="https://www.wbify.com/pricing">Pricing</a></li>
-          <li><a href="https://www.wbify.com/portfolio">Portfolio</a></li>
-          <li><a href="https://www.wbify.com/blog">Blog</a></li>
-          <li><a href="https://www.wbify.com/tools">Tools</a></li>
-          <li><a href="https://www.wbify.com/websites-for-sale">Ready Sites</a></li>
-          <li><a href="https://www.wbify.com/about">About Us</a></li>
-          <li><a href="https://www.wbify.com/contact">Contact</a></li>
-          <li><a href="https://www.wbify.com/inquiry">Project Inquiry</a></li>
-        </ul>
-      </nav>
-    </div>
-  </noscript>
+  <!--app:end--></div>
+  <!--data-->
   <script type="module" src="/index.tsx"></script>
 </body>
 

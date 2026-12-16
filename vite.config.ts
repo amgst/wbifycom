@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import tailwindcss from '@tailwindcss/vite';
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, isSsrBuild }) => {
     const env = loadEnv(mode, '.', '');
     return {
       server: {
@@ -14,9 +14,16 @@ export default defineConfig(({ mode }) => {
       plugins: [
         react(),
         tailwindcss(),
-        VitePWA({
+        // The service worker is only for the browser build, not the
+        // prerender bundle (vite build --ssr).
+        !isSsrBuild && VitePWA({
           registerType: 'autoUpdate',
           includeAssets: ['favicon.png', 'robots.txt', 'shopify.png'],
+          workbox: {
+            // Pages are prerendered per route, so page loads must come from
+            // the server, not from a cached copy of the home page.
+            navigateFallback: null,
+          },
           manifest: {
             name: 'wbify Admin',
             short_name: 'wbify',

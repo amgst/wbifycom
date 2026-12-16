@@ -1,4 +1,7 @@
+# wbify.com: search engines and AI assistants are welcome to read the public site.
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /api/
 
 Sitemap: https://www.wbify.com/sitemap.xml

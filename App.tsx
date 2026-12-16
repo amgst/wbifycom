@@ -145,12 +145,20 @@ const AppContent: React.FC = () => {
   );
 };
 
+// Shared by the browser entry (BrowserRouter) and the build-time prerender
+// (StaticRouter in entry-server.tsx), so both render the same tree.
+export const AppRoutes: React.FC = () => (
+  <>
+    <ScrollToTop />
+    <AppContent />
+  </>
+);
+
 const App: React.FC = () => {
   return (
     <SettingsProvider>
       <Router>
-        <ScrollToTop />
-        <AppContent />
+        <AppRoutes />
       </Router>
     </SettingsProvider>
   );

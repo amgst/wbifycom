@@ -1,12 +1,31 @@
 {
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "redirects": [
+        { "source": "/store", "destination": "/shop", "permanent": true },
+        { "source": "/store/:id", "destination": "/shop/:id", "permanent": true }
+    ],
     "rewrites": [
-        {
-            "source": "/api/(.*)",
-            "destination": "/api/$1"
-        },
+        { "source": "/api/(.*)", "destination": "/api/$1" },
+        { "source": "/admin", "destination": "/admin-app.html" },
+        { "source": "/admin/(.*)", "destination": "/admin-app.html" },
+        { "source": "/blog/:slug", "destination": "/spa.html" },
+        { "source": "/service/:id", "destination": "/spa.html" },
+        { "source": "/shop/:id", "destination": "/spa.html" }
+    ],
+    "headers": [
         {
             "source": "/(.*)",
-            "destination": "/index.html"
+            "has": [{ "type": "host", "value": "(?<host>.*\\.vercel\\.app)" }],
+            "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+        },
+        {
+            "source": "/(spa|admin-app|404)",
+            "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+        },
+        {
+            "source": "/(llms.txt|robots.txt|sitemap.xml)",
+            "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
         }
     ]
 }

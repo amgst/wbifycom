@@ -4,6 +4,7 @@ import { ArrowLeft, Calendar, Copy, List, Loader, Share2, Tag, User } from 'luci
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import SEO from '../components/SEO';
+import { getInitialData } from '../lib/initialData';
 import { getBlogPostBySlug, BlogPost as BlogPostType } from '../lib/blogService';
 
 const slugifyHeading = (value: string) =>
@@ -26,8 +27,9 @@ const extractHeadings = (content: string) =>
 const BlogPost: React.FC = () => {
     const { slug } = useParams<{ slug: string }>();
     const navigate = useNavigate();
-    const [post, setPost] = useState<BlogPostType | null>(null);
-    const [isLoading, setIsLoading] = useState(true);
+    const initialPost = slug ? getInitialData<BlogPostType>(`blogPost:${slug}`) : undefined;
+    const [post, setPost] = useState<BlogPostType | null>(initialPost ?? null);
+    const [isLoading, setIsLoading] = useState(!initialPost);
     const [readingProgress, setReadingProgress] = useState(0);
 
     useEffect(() => {
@@ -99,7 +101,7 @@ const BlogPost: React.FC = () => {
         '@type': 'BlogPosting',
         headline: post.title,
         description: post.excerpt,
-        image: post.image || 'https://www.wbify.com/favicon.png',
+        image: post.image || 'https://www.wbify.com/og-image.png',
         datePublished: post.date,
         dateModified: post.date,
         author: {

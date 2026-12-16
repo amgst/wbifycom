@@ -4,12 +4,23 @@ import { Check, Clock, Shield, X, ChevronLeft, ChevronRight, Loader, ArrowRight,
 import { PORTFOLIO_CONFIG } from '../data/portfolioConfig';
 import { getServiceCategories, ServiceCategory, ServiceItem } from '../lib/servicesService';
 import SEO from '../components/SEO';
+import { getInitialData } from '../lib/initialData';
+
+const findService = (categories: ServiceCategory[], id?: string) => {
+  for (const cat of categories) {
+    const s = (cat.services || []).find(item => item.id === id);
+    if (s) return { service: s, category: cat };
+  }
+  return null;
+};
 
 const ServiceDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
 
-  const [serviceData, setServiceData] = useState<{ service: ServiceItem, category: ServiceCategory } | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const initialCategories = getInitialData<ServiceCategory[]>('services');
+  const initialService = initialCategories ? findService(initialCategories, id) : null;
+  const [serviceData, setServiceData] = useState<{ service: ServiceItem, category: ServiceCategory } | null>(initialService);
+  const [isLoading, setIsLoading] = useState(!initialService);
 
   // Gallery State
   const [galleryImages, setGalleryImages] = useState<string[]>([]);
@@ -24,18 +35,11 @@ const ServiceDetail: React.FC = () => {
   // Fetch Service Data
   useEffect(() => {
     const fetchService = async () => {
-      setIsLoading(true);
+      // Keep showing prerendered content while refreshing it.
+      if (!initialService || initialService.service.id !== id) setIsLoading(true);
       try {
         const categories = await getServiceCategories();
-        let found = null;
-        for (const cat of categories) {
-          const s = cat.services.find(item => item.id === id);
-          if (s) {
-            found = { service: s, category: cat };
-            break;
-          }
-        }
-        setServiceData(found);
+        setServiceData(findService(categories, id));
       } catch (error) {
         console.error("Error fetching service:", error);
       } finally {

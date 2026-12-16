@@ -4,10 +4,12 @@ import { Link } from 'react-router-dom';
 import { Tool, getIconByName } from '../data/toolsData';
 import { getTools } from '../lib/toolsService';
 import SEO from '../components/SEO';
+import { getInitialData } from '../lib/initialData';
 
 const Tools: React.FC = () => {
-    const [tools, setTools] = useState<Tool[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const initialTools = getInitialData<Tool[]>('tools');
+    const [tools, setTools] = useState<Tool[]>(initialTools ?? []);
+    const [isLoading, setIsLoading] = useState(!initialTools);
 
     useEffect(() => {
         const fetchTools = async () => {

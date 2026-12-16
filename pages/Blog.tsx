@@ -3,10 +3,12 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, Loader, Search, Sparkles, Tag, User } from 'lucide-react';
 import { getBlogPosts, BlogPost } from '../lib/blogService';
 import SEO from '../components/SEO';
+import { getInitialData } from '../lib/initialData';
 
 const Blog: React.FC = () => {
-    const [posts, setPosts] = useState<BlogPost[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const initialPosts = getInitialData<BlogPost[]>('blogPosts');
+    const [posts, setPosts] = useState<BlogPost[]>(initialPosts ?? []);
+    const [isLoading, setIsLoading] = useState(!initialPosts);
     const [searchQuery, setSearchQuery] = useState('');
     const [activeTag, setActiveTag] = useState<string>('All');
 

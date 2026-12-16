@@ -2,13 +2,17 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ShoppingBag, Loader, Package } from 'lucide-react';
 import SEO from '../components/SEO';
+import { getInitialData } from '../lib/initialData';
 import ShopProductCard from '../components/ShopProductCard';
 import { Product, SHOP_CATEGORIES, ShopCategoryId, getShopCategoryId } from '../data/productsData';
 import { getProducts } from '../lib/productsService';
 
 const Shop: React.FC = () => {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const initialProducts = getInitialData<Product[]>('products');
+  const [products, setProducts] = useState<Product[]>(
+    initialProducts ? initialProducts.filter(p => p.status !== 'archived') : []
+  );
+  const [isLoading, setIsLoading] = useState(!initialProducts);
   const [searchParams, setSearchParams] = useSearchParams();
 
   const categoryParam = searchParams.get('category');
@@ -18,7 +22,7 @@ const Shop: React.FC = () => {
 
   useEffect(() => {
     const fetchProducts = async () => {
-      setIsLoading(true);
+      if (!initialProducts) setIsLoading(true);
       try {
         const data = await getProducts();
         setProducts(data.filter(p => p.status !== 'archived'));

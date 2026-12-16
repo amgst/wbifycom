@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { Loader, Tag, ArrowLeft, CheckCircle, ExternalLink, Package, Send } from 'lucide-react';
 import ReCAPTCHA from 'react-google-recaptcha';
-import { Helmet } from 'react-helmet-async';
+import SEO from '../components/SEO';
+import { getInitialData } from '../lib/initialData';
 import { Product, getShopCategory, getShopCategoryId, normalizeProductUrl } from '../data/productsData';
 import { getProductById } from '../lib/productsService';
 import { submitOrder } from '../lib/ordersService';
@@ -11,8 +12,9 @@ import { getProductImageUrl, PRODUCT_IMAGE_PLACEHOLDER } from '../lib/productIma
 const ProductDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
 
-  const [product, setProduct] = useState<Product | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const initialProduct = id ? getInitialData<Product>(`product:${id}`) : undefined;
+  const [product, setProduct] = useState<Product | null>(initialProduct ?? null);
+  const [isLoading, setIsLoading] = useState(!initialProduct);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -34,7 +36,7 @@ const ProductDetail: React.FC = () => {
   useEffect(() => {
     const fetchProduct = async () => {
       if (!id) return;
-      setIsLoading(true);
+      if (!initialProduct || initialProduct.id !== id) setIsLoading(true);
       try {
         const data = await getProductById(id);
         setProduct(data);
@@ -168,11 +170,12 @@ const ProductDetail: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-white pb-20">
-      <Helmet>
-        <title>{pageTitle}</title>
-        <meta name="description" content={description} />
-        <link rel="canonical" href={`https://www.wbify.com/shop/${product.id}`} />
-      </Helmet>
+      <SEO
+        title={pageTitle}
+        description={description}
+        canonical={`/shop/${product.id}`}
+        image={product.image ? getProductImageUrl(product.image) : undefined}
+      />
 
       <div className="bg-slate-50 border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between">

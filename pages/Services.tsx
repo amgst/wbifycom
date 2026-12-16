@@ -17,10 +17,12 @@ import { getServiceCategories, ServiceCategory } from '../lib/servicesService';
 import FAQ from '../components/FAQ';
 import ProcessTimeline from '../components/ProcessTimeline';
 import SEO from '../components/SEO';
+import { getInitialData } from '../lib/initialData';
 
 const Services: React.FC = () => {
-  const [categories, setCategories] = useState<ServiceCategory[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const initialCategories = getInitialData<ServiceCategory[]>('services');
+  const [categories, setCategories] = useState<ServiceCategory[]>(initialCategories ?? []);
+  const [isLoading, setIsLoading] = useState(!initialCategories);
 
   useEffect(() => {
     const fetchCategories = async () => {

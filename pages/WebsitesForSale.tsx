@@ -5,10 +5,12 @@ import { ReadySite } from '../data/readySitesData';
 import { getReadySites } from '../lib/readySitesService';
 import { getReadySiteImageUrl } from '../lib/readySiteImage';
 import SEO from '../components/SEO';
+import { getInitialData } from '../lib/initialData';
 
 const WebsitesForSale: React.FC = () => {
-    const [templates, setTemplates] = useState<ReadySite[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const initialTemplates = getInitialData<ReadySite[]>('readySites');
+    const [templates, setTemplates] = useState<ReadySite[]>(initialTemplates ?? []);
+    const [isLoading, setIsLoading] = useState(!initialTemplates);
 
     useEffect(() => {
         const fetchTemplates = async () => {

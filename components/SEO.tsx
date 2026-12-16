@@ -20,10 +20,7 @@ const SEO: React.FC<SEOProps> = ({
     title,
     description,
     canonical,
-    // NOTE: /og-image.jpg does not exist in /public yet. Falling back to the
-    // existing favicon so social cards aren't fully broken. A proper 1200x630
-    // og-image.jpg should be added by the site owner (see report).
-    image = 'https://www.wbify.com/favicon.png', // Default OG image (placeholder)
+    image,
     type = 'website',
     publishedTime,
     modifiedTime,
@@ -39,32 +36,14 @@ const SEO: React.FC<SEOProps> = ({
     // can never silently ship without one.
     const canonicalPath = canonical ?? location.pathname;
     const fullCanonical = `${siteUrl}${canonicalPath}`;
-    const fullImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
+    // Share image: the page's own image when it is a real URL or site path,
+    // otherwise the site-wide 1200x630 card in /public/og-image.png.
+    const usableImage = image && (/^https?:\/\//i.test(image) || image.startsWith('/')) ? image : '/og-image.png';
+    const fullImage = usableImage.startsWith('http') ? usableImage : `${siteUrl}${usableImage}`;
 
-    // Default structured data for Organization
-    const defaultStructuredData = {
-        '@context': 'https://schema.org',
-        '@type': 'Organization',
-        name: 'wbify Creative Studio',
-        url: siteUrl,
-        // NOTE: /logo.png does not exist in /public. Using favicon.png as a
-        // placeholder. A square brand logo (logo.png) should be added (see report).
-        logo: `${siteUrl}/favicon.png`,
-        description: 'Professional web development, design, and digital marketing services',
-        sameAs: [
-            // TODO: Populate with real social profile URLs once available.
-            // Social links are currently admin-configured at runtime (Footer.tsx
-            // uses settings.socialUrls) and are not known at build time, so no
-            // URLs are hardcoded here to avoid inventing profiles.
-        ],
-        contactPoint: {
-            '@type': 'ContactPoint',
-            contactType: 'Customer Service',
-            email: 'admin@wbify.com'
-        }
-    };
-
-    const structuredDataToRender = structuredData || defaultStructuredData;
+    // Site-wide Organization/WebSite data lives once in index.html; pages
+    // only add their own structured data here.
+    const structuredDataToRender = structuredData;
 
     return (
         <Helmet>
@@ -103,9 +82,11 @@ const SEO: React.FC<SEOProps> = ({
             )}
 
             {/* Structured Data (JSON-LD) */}
-            <script type="application/ld+json">
-                {JSON.stringify(structuredDataToRender)}
-            </script>
+            {structuredDataToRender && (
+                <script type="application/ld+json">
+                    {JSON.stringify(structuredDataToRender)}
+                </script>
+            )}
         </Helmet>
     );
 };

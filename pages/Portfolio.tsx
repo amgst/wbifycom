@@ -3,6 +3,7 @@ import { ArrowUpRight, X, ChevronLeft, ChevronRight, Loader, ExternalLink, Alert
 import { getPortfolios, PortfolioItem } from '../lib/portfolioService';
 import { useSearchParams, Link } from 'react-router-dom';
 import SEO from '../components/SEO';
+import { getInitialData } from '../lib/initialData';
 import { getPreferredPortfolioImage } from '../lib/webPortfolioImages';
 
 interface ProjectItem {
@@ -34,8 +35,16 @@ const Portfolio: React.FC = () => {
   const [gridCols, setGridCols] = useState(3);
 
   // Data State
-  const [projects, setProjects] = useState<PortfolioItem[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  // Prerendered list (only for the default "All" view without filters).
+  const initialPortfolios = !categoryParam && !specificFolderId && !specificTitle
+    ? getInitialData<PortfolioItem[]>('portfolios')
+    : undefined;
+  const initialProjects = initialPortfolios
+    ? [...initialPortfolios].sort((a, b) => (a.order || 0) - (b.order || 0)).filter(item => item.isPublic !== false)
+    : undefined;
+  const [projects, setProjects] = useState<PortfolioItem[]>(initialProjects ?? []);
+  const [isLoading, setIsLoading] = useState(!initialProjects);
+  const usedInitialProjects = React.useRef(!!initialProjects);
   const [error, setError] = useState<string | null>(null);
 
   const categories = ['All', 'Shopify', 'React', 'WordPress', 'Graphics', 'Other'];
@@ -43,10 +52,16 @@ const Portfolio: React.FC = () => {
   // Fetch Data
   useEffect(() => {
     const fetchData = async () => {
-      setIsLoading(true);
+      // On first load with prerendered data, refresh quietly instead of
+      // clearing the list and showing a spinner.
+      const quiet = usedInitialProjects.current && activeTab === 'All';
+      usedInitialProjects.current = false;
+      if (!quiet) {
+        setIsLoading(true);
+        setProjects([]);
+        setCurrentPage(1);
+      }
       setError(null);
-      setProjects([]);
-      setCurrentPage(1);
 
       try {
         const fetchedItems = await getPortfolios();
