@@ -5,6 +5,7 @@ import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
 import HomePreview from './pages/HomePreview';
+import FunnelPreview from './pages/FunnelPreview';
 import Services from './pages/Services';
 import ServiceDetail from './pages/ServiceDetail';
 import Contact from './pages/Contact';
@@ -70,17 +71,22 @@ const PageWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 const AppContent: React.FC = () => {
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith('/admin');
+  // Funnel pages drop the site menu and footer so the offer is the only path.
+  const isFunnelRoute = location.pathname === '/funnel-preview';
+  const showChrome = !isAdminRoute && !isFunnelRoute;
 
   return (
     <div className="flex flex-col min-h-screen">
       <GoogleServices />
-      {!isAdminRoute && <Navbar />}
+      {showChrome && <Navbar />}
       <main className="flex-grow">
         <PageWrapper>
           <Routes>
             <Route path="/" element={<Home />} />
             {/* Preview of the proposed homepage: noindex, not prerendered, not in the sitemap */}
             <Route path="/home-preview" element={<HomePreview />} />
+            {/* Hidden preview of a single-offer sales funnel page (noindex, not in the sitemap). */}
+            <Route path="/funnel-preview" element={<FunnelPreview />} />
             <Route path="/services" element={<Services />} />
             <Route path="/service/:id" element={<ServiceDetail />} />
             <Route path="/contact" element={<Contact />} />
@@ -143,7 +149,7 @@ const AppContent: React.FC = () => {
           </Routes>
         </PageWrapper>
       </main>
-      {!isAdminRoute && <Footer />}
+      {showChrome && <Footer />}
     </div>
   );
 };
