@@ -6,6 +6,7 @@ import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
 import HomePreview from './pages/HomePreview';
 import FunnelPreview from './pages/FunnelPreview';
+import AiPreview from './pages/AiPreview';
 import Services from './pages/Services';
 import ServiceDetail from './pages/ServiceDetail';
 import Contact from './pages/Contact';
@@ -72,7 +73,7 @@ const AppContent: React.FC = () => {
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith('/admin');
   // Funnel pages drop the site menu and footer so the offer is the only path.
-  const isFunnelRoute = location.pathname === '/funnel-preview';
+  const isFunnelRoute = location.pathname === '/funnel-preview' || location.pathname === '/ai-preview';
   const showChrome = !isAdminRoute && !isFunnelRoute;
 
   return (
@@ -87,6 +88,8 @@ const AppContent: React.FC = () => {
             <Route path="/home-preview" element={<HomePreview />} />
             {/* Hidden preview of a single-offer sales funnel page (noindex, not in the sitemap). */}
             <Route path="/funnel-preview" element={<FunnelPreview />} />
+            {/* Hidden preview: AI assistant page (noindex, not in sitemap) */}
+            <Route path="/ai-preview" element={<AiPreview />} />
             <Route path="/services" element={<Services />} />
             <Route path="/service/:id" element={<ServiceDetail />} />
             <Route path="/contact" element={<Contact />} />

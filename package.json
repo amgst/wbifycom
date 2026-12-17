@@ -11,6 +11,7 @@
     "prerender": "node scripts/prerender.js"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
     "@google/generative-ai": "^0.24.1",
     "@types/nodemailer": "^7.0.9",
     "@types/react-google-recaptcha": "^2.1.9",

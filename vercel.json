@@ -1,5 +1,8 @@
 {
     "cleanUrls": true,
+    "functions": {
+        "api/assistant.ts": { "maxDuration": 30 }
+    },
     "trailingSlash": false,
     "redirects": [
         { "source": "/store", "destination": "/shop", "permanent": true },
@@ -11,6 +14,7 @@
         { "source": "/admin/(.*)", "destination": "/admin-app" },
         { "source": "/home-preview", "destination": "/spa" },
         { "source": "/funnel-preview", "destination": "/spa" },
+        { "source": "/ai-preview", "destination": "/spa" },
         { "source": "/blog/:slug", "destination": "/spa" },
         { "source": "/service/:id", "destination": "/spa" },
         { "source": "/shop/:id", "destination": "/spa" }
@@ -22,7 +26,7 @@
             "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
         },
         {
-            "source": "/(spa|admin-app|404|home-preview|funnel-preview)",
+            "source": "/(spa|admin-app|404|home-preview|funnel-preview|ai-preview)",
             "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
         },
         {
