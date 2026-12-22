@@ -3,7 +3,6 @@ import { BrowserRouter as Router, Routes, Route, useLocation, Outlet, Navigate, 
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
-import Home from './pages/Home';
 import HomePreview from './pages/HomePreview';
 import HomeV2 from './pages/HomeV2';
 import FunnelPreview from './pages/FunnelPreview';
@@ -84,10 +83,10 @@ const AppContent: React.FC = () => {
       <main className="flex-grow">
         <PageWrapper>
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<HomeV2 preview={false} />} />
             {/* Preview of the proposed homepage: noindex, not prerendered, not in the sitemap */}
             <Route path="/home-preview" element={<HomePreview />} />
-            {/* Second homepage preview (light, Shopify-focused): noindex, not prerendered */}
+            {/* The live homepage with the owner's to-do notes: noindex, not prerendered */}
             <Route path="/home-v2" element={<HomeV2 />} />
             {/* Hidden preview of a single-offer sales funnel page (noindex, not in the sitemap). */}
             <Route path="/funnel-preview" element={<FunnelPreview />} />

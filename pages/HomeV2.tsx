@@ -7,11 +7,10 @@ import {
 import SEO from '../components/SEO';
 import Testimonials from '../components/Testimonials';
 
-// Second preview of a Shopify-focused homepage, at /home-v2. A light,
-// editorial take built around the owner's own Shopify apps as proof.
-// Like /home-preview it is noindex, not prerendered, not in the sitemap or
-// llms.txt, and does not replace "/" until the owner picks a version.
-// Amber notes mark details still to come from the owner.
+// The Shopify-focused homepage. "/" renders it live (preview={false}); the
+// owner picked this version on 2026-12-22. /home-v2 renders the same page as
+// a noindex preview with amber notes marking details still to come from the
+// owner, so it doubles as their to-do list.
 
 /* ---------- helpers ---------- */
 
@@ -156,23 +155,42 @@ const faqs = [
 
 /* ---------- page ---------- */
 
-const HomeV2: React.FC = () => {
-  const [showNotes, setShowNotes] = useState(true);
+const homeStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const HomeV2: React.FC<{ preview?: boolean }> = ({ preview = true }) => {
+  const [showNotes, setShowNotes] = useState(preview);
   const [open, setOpen] = useState<number | null>(0);
 
   return (
     <NotesContext.Provider value={showNotes}>
       <div className="flex min-h-screen flex-col bg-[#fbfaf7] text-stone-900">
-        <SEO title="Homepage preview 2 | wbify" description="Second preview of a Shopify-focused wbify homepage. Not live." noindex />
+        {preview ? (
+          <SEO title="Homepage preview 2 | wbify" description="Preview of the wbify homepage with notes on what is still to come. Not indexed." noindex />
+        ) : (
+          <SEO
+            title="Shopify Developer for Growing Brands | wbify"
+            description="wbify designs custom Shopify themes, builds and migrates Shopify stores, and writes custom Shopify apps. Get a free store review and one fixed price."
+            canonical="/"
+            structuredData={homeStructuredData}
+          />
+        )}
         <style>{CSS}</style>
 
         {/* Preview notice */}
-        <div className="flex flex-wrap items-center justify-center gap-3 bg-amber-400 px-4 py-2 text-center text-sm font-medium text-amber-950">
-          <span>Preview 2 of the new homepage. It isn’t live and search engines can’t see it.</span>
+        {preview && <div className="flex flex-wrap items-center justify-center gap-3 bg-amber-400 px-4 py-2 text-center text-sm font-medium text-amber-950">
+          <span>Preview of the homepage with notes on what’s still to come. Search engines can’t see this copy.</span>
           <button onClick={() => setShowNotes((v) => !v)} className="rounded-full bg-amber-950 px-3 py-0.5 text-xs font-semibold text-amber-100 hover:bg-amber-900">
             {showNotes ? 'Hide notes' : 'Show notes'}
           </button>
-        </div>
+        </div>}
 
         {/* ================= HERO ================= */}
         <section className="relative overflow-hidden">
@@ -369,10 +387,10 @@ const HomeV2: React.FC = () => {
 
         {/* ================= TESTIMONIALS (from the database) ================= */}
         <div className="border-t border-stone-200 bg-white">
-          <Testimonials title="What Shopify merchants say" />
+          <Testimonials title="What our clients say" />
           {showNotes && (
             <div className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
-              <Note>these reviews come from your admin and are mostly print and web clients. Shopify client reviews would fit this page better, and the one from Sakib Manzoor is placeholder text.</Note>
+              <Note>these reviews come from your admin and are mostly print and web clients. Shopify client reviews would fit better, and the one from Sakib Manzoor is placeholder text.</Note>
             </div>
           )}
         </div>
