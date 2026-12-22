@@ -232,7 +232,8 @@ const HomeV2: React.FC = () => {
 
             <div className="grid gap-px overflow-hidden rounded-3xl border border-stone-200 bg-stone-200 sm:grid-cols-2 lg:grid-cols-3">
               {situations.map(({ icon: Icon, when, title, text }, i) => (
-                <Reveal key={title} delay={(i % 3) * 80} className="bg-white">
+                <div key={title} className="bg-white">
+                <Reveal delay={(i % 3) * 80} className="h-full">
                   <Link to="/start-project" className="group flex h-full flex-col p-8 transition-colors hover:bg-[#f3f9f6]">
                     <div className="mb-6 flex items-center justify-between">
                       <Icon className="text-[#008060]" size={26} />
@@ -245,6 +246,7 @@ const HomeV2: React.FC = () => {
                     </span>
                   </Link>
                 </Reveal>
+                </div>
               ))}
             </div>
           </div>
@@ -368,6 +370,11 @@ const HomeV2: React.FC = () => {
         {/* ================= TESTIMONIALS (from the database) ================= */}
         <div className="border-t border-stone-200 bg-white">
           <Testimonials title="What Shopify merchants say" />
+          {showNotes && (
+            <div className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
+              <Note>these reviews come from your admin and are mostly print and web clients. Shopify client reviews would fit this page better, and the one from Sakib Manzoor is placeholder text.</Note>
+            </div>
+          )}
         </div>
 
         {/* ================= FAQ ================= */}
