@@ -23,6 +23,12 @@ export default defineConfig(({ mode, isSsrBuild }) => {
             // Pages are prerendered per route, so page loads must come from
             // the server, not from a cached copy of the home page.
             navigateFallback: null,
+            // Never precache HTML: a cached index.html made returning visitors
+            // see an old homepage after a deploy. Pages always come from the
+            // network; only the hashed JS and CSS files are cached.
+            globPatterns: ['**/*.{js,css}'],
+            globIgnores: ['**/*.html'],
+            cleanupOutdatedCaches: true,
           },
           manifest: {
             name: 'wbify Admin',
