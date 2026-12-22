@@ -22,6 +22,9 @@ export const subwebs: Subweb[] = [
   { subdomain: 'meet', name: 'WBIFY Meet', tagline: 'Meetings that feel effortless.', category: 'Workspace', accent: 'from-violet-500 to-fuchsia-600' },
   { subdomain: 'fax', name: 'FaxBridge', tagline: 'Send faxes online, no machine needed.', category: 'Workspace', accent: 'from-slate-500 to-slate-800' },
   { subdomain: 'screen', name: 'LuminaSign Cloud', tagline: 'Cloud-managed digital signage screens.', category: 'Workspace', accent: 'from-cyan-500 to-blue-700' },
+  { subdomain: 'crm', name: 'Wbify CRM', tagline: 'Lead pipeline and client CRM for Wbify.', category: 'Workspace', accent: 'from-blue-500 to-indigo-700', embeddable: false },
+  { subdomain: 'autopost', name: 'Wbify Autopost', tagline: 'Schedule LinkedIn posts and YouTube videos in one place.', category: 'Workspace', accent: 'from-sky-500 to-blue-800' },
+  { subdomain: 'wpmanger', name: 'WP Manager', tagline: 'Manage all your WordPress sites from one dashboard.', category: 'Workspace', accent: 'from-blue-700 to-slate-900', embeddable: false },
 
   // Tools
   { subdomain: 'ats', name: 'ATS Resume Converter', tagline: 'Turn creative PDF resumes into ATS-friendly ones.', category: 'Tools', accent: 'from-emerald-500 to-teal-700' },
@@ -31,6 +34,7 @@ export const subwebs: Subweb[] = [
   { subdomain: 'dcard', name: 'TheCard', tagline: 'Link-in-bio digital card builder for Instagram.', category: 'Tools', accent: 'from-pink-500 to-purple-700' },
   { subdomain: 'voucher', name: 'VoucherVibe', tagline: 'Create and share gift vouchers.', category: 'Tools', accent: 'from-lime-500 to-green-700' },
   { subdomain: 'shopify', name: 'Shopify Sections', tagline: 'Premium pre-built Shopify theme sections.', category: 'Tools', accent: 'from-green-500 to-emerald-700' },
+  { subdomain: 'chess', name: 'ChessLine', tagline: 'Play chess online in Urdu and English, with bots and puzzles.', category: 'Tools', accent: 'from-emerald-600 to-green-900' },
 
   // Business
   { subdomain: 'dental', name: 'Dental Clinic', tagline: 'Modern dental clinic website and bookings.', category: 'Business', accent: 'from-sky-400 to-cyan-700' },
@@ -46,10 +50,16 @@ export const subwebs: Subweb[] = [
   { subdomain: 'resturent', name: 'Restaurant Manager', tagline: 'Multi-location POS & order management.', category: 'Food & Events', accent: 'from-rose-500 to-orange-700' },
   { subdomain: 'sweet', name: 'SweetTreats & Events', tagline: 'Bakery, sweets and event catering hub.', category: 'Food & Events', accent: 'from-pink-400 to-rose-600' },
   { subdomain: 'event', name: 'Event Hub', tagline: 'Plan, promote and manage events.', category: 'Food & Events', accent: 'from-indigo-500 to-violet-700' },
+  { subdomain: 'dawatnama', name: 'Dawatnama', tagline: 'Wedding invitations in English and Urdu with RSVP on WhatsApp.', category: 'Food & Events', accent: 'from-rose-600 to-amber-700' },
 
   // Commerce
   { subdomain: 'dukan', name: 'SwiftCart COD', tagline: 'Effortless cash-on-delivery e-commerce.', category: 'Commerce', accent: 'from-teal-500 to-cyan-800' },
   { subdomain: 'dollar', name: 'DollarDash & Bundler', tagline: 'Dollar-store deals and product bundles.', category: 'Commerce', accent: 'from-green-600 to-lime-800' },
+  { subdomain: 'sectionova', name: 'Sectionova', tagline: 'Beautiful sections for any Shopify theme.', category: 'Commerce', accent: 'from-emerald-500 to-teal-800', embeddable: false },
+  { subdomain: 'stagecart-live', name: 'Stagecart', tagline: 'Shoppable product videos for Shopify stores.', category: 'Commerce', accent: 'from-purple-500 to-indigo-800', embeddable: false },
+  { subdomain: 'snap-to-shop', name: 'Snap to Shop', tagline: 'Turn a product photo into a ready-to-sell Shopify listing.', category: 'Commerce', accent: 'from-orange-500 to-pink-700' },
+  { subdomain: 'seedshop', name: 'SeedShop', tagline: 'Free demo product importer for Shopify stores.', category: 'Commerce', accent: 'from-lime-500 to-emerald-700', embeddable: false },
+  { subdomain: 'page-next', name: 'PageNest', tagline: 'Drag-and-drop page builder for Shopify.', category: 'Commerce', accent: 'from-red-400 to-rose-700' },
 ];
 
 export const subwebUrl = (s: Subweb) => `https://${s.subdomain}.wbify.com`;
