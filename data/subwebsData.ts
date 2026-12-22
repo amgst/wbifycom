@@ -60,6 +60,7 @@ export const subwebs: Subweb[] = [
   { subdomain: 'snap-to-shop', name: 'Snap to Shop', tagline: 'Turn a product photo into a ready-to-sell Shopify listing.', category: 'Commerce', accent: 'from-orange-500 to-pink-700' },
   { subdomain: 'seedshop', name: 'SeedShop', tagline: 'Free demo product importer for Shopify stores.', category: 'Commerce', accent: 'from-lime-500 to-emerald-700', embeddable: false },
   { subdomain: 'page-next', name: 'PageNest', tagline: 'Drag-and-drop page builder for Shopify.', category: 'Commerce', accent: 'from-red-400 to-rose-700' },
+  { subdomain: 'pakwebs', name: 'PakWebIndex', tagline: 'Directory of Pakistani online stores by city, category and platform.', category: 'Commerce', accent: 'from-green-700 to-emerald-900' },
 ];
 
 export const subwebUrl = (s: Subweb) => `https://${s.subdomain}.wbify.com`;
