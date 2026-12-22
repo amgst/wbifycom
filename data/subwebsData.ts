@@ -34,6 +34,7 @@ export const subwebs: Subweb[] = [
   { subdomain: 'dcard', name: 'TheCard', tagline: 'Link-in-bio digital card builder for Instagram.', category: 'Tools', accent: 'from-pink-500 to-purple-700' },
   { subdomain: 'voucher', name: 'VoucherVibe', tagline: 'Create and share gift vouchers.', category: 'Tools', accent: 'from-lime-500 to-green-700' },
   { subdomain: 'shopify', name: 'Shopify Sections', tagline: 'Premium pre-built Shopify theme sections.', category: 'Tools', accent: 'from-green-500 to-emerald-700' },
+  { subdomain: 'liquid', name: 'LiquidHub', tagline: 'Shopify Liquid snippet library with a live playground.', category: 'Tools', accent: 'from-teal-500 to-sky-700', embeddable: false },
   { subdomain: 'chess', name: 'ChessLine', tagline: 'Play chess online in Urdu and English, with bots and puzzles.', category: 'Tools', accent: 'from-emerald-600 to-green-900' },
 
   // Business
