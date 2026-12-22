@@ -13,6 +13,7 @@
         { "source": "/admin", "destination": "/admin-app" },
         { "source": "/admin/(.*)", "destination": "/admin-app" },
         { "source": "/home-preview", "destination": "/spa" },
+        { "source": "/home-v2", "destination": "/spa" },
         { "source": "/funnel-preview", "destination": "/spa" },
         { "source": "/ai-preview", "destination": "/spa" },
         { "source": "/blog/:slug", "destination": "/spa" },
@@ -26,7 +27,7 @@
             "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
         },
         {
-            "source": "/(spa|admin-app|404|home-preview|funnel-preview|ai-preview)",
+            "source": "/(spa|admin-app|404|home-preview|home-v2|funnel-preview|ai-preview)",
             "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
         },
         {
