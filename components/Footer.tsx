@@ -15,16 +15,17 @@ const Footer: React.FC = () => {
               {settings.siteName || <>wb<span className="text-blue-600">ify</span></>}
             </span>
             <p className="mt-4 text-gray-500 text-sm leading-relaxed">
-              All your creative & digital services in one place. From web design to printing, we deliver premium quality for your business.
+              Shopify themes, stores and custom apps for growing brands, plus WordPress sites and custom web apps.
             </p>
           </div>
 
           <div>
             <h3 className="text-sm font-semibold text-slate-900 uppercase tracking-wider mb-4">Services</h3>
             <ul className="space-y-3">
-              <li><Link to="/services" className="text-gray-500 hover:text-blue-600 text-sm">Graphic Design & Print</Link></li>
-              <li><Link to="/services" className="text-gray-500 hover:text-blue-600 text-sm">Web / Digital Services</Link></li>
-              <li><Link to="/services" className="text-gray-500 hover:text-blue-600 text-sm">Video & Animation</Link></li>
+              <li><Link to="/shopify" className="text-gray-500 hover:text-blue-600 text-sm">Shopify Development</Link></li>
+              <li><Link to="/wordpress" className="text-gray-500 hover:text-blue-600 text-sm">WordPress Sites</Link></li>
+              <li><Link to="/web-dev" className="text-gray-500 hover:text-blue-600 text-sm">Custom Web Apps</Link></li>
+              <li><Link to="/graphics" className="text-gray-500 hover:text-blue-600 text-sm">Branding & Graphics</Link></li>
             </ul>
           </div>
 
