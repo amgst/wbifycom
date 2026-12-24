@@ -31,6 +31,7 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({ isOpen = false, onClose }) 
         { name: 'CRM & Funnel', path: '/admin/crm', icon: Globe },
         { name: 'Messages', path: '/admin/messages', icon: Inbox },
         { name: 'Tools', path: '/admin/tools', icon: FolderOpen },
+        { name: 'Subwebs', path: '/admin/subwebs', icon: Globe },
         { name: 'Portfolio', path: '/admin/portfolio', icon: FolderOpen },
         { name: 'Web Registry', path: '/admin/web-registry', icon: Globe },
         { name: 'Print Portfolio', path: '/admin/print-portfolio', icon: FolderOpen },

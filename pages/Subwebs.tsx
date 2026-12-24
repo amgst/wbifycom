@@ -2,7 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Globe, Layers } from 'lucide-react';
 import SEO from '../components/SEO';
-import { Subweb, SubwebCategory, SUBWEB_CATEGORIES, subwebs, subwebUrl } from '../data/subwebsData';
+import { Subweb, SubwebCategory, SUBWEB_CATEGORIES, subwebs as defaultSubwebs, subwebUrl } from '../data/subwebsData';
+import { getInitialData } from '../lib/initialData';
+import { getSubwebs } from '../lib/subwebsService';
 
 type Filter = 'All' | SubwebCategory;
 
@@ -127,17 +129,26 @@ const SubwebCard: React.FC<{ site: Subweb; featured?: boolean }> = ({ site, feat
 
 const Subwebs: React.FC = () => {
   const [filter, setFilter] = useState<Filter>('All');
+  const [sites, setSites] = useState<Subweb[]>(() => getInitialData<Subweb[]>('subwebs') ?? defaultSubwebs);
+
+  useEffect(() => {
+    // On failure the list already on screen stays.
+    getSubwebs().then(setSites).catch((error) => console.error('Error fetching subwebs:', error));
+  }, []);
+
+  const subwebs = useMemo(() => sites.filter((s) => !s.hidden), [sites]);
 
   const visible = useMemo(
     () => (filter === 'All' ? subwebs : subwebs.filter((s) => s.category === filter)),
-    [filter]
+    [filter, subwebs]
   );
 
   const counts = useMemo(() => {
     const c: Record<string, number> = { All: subwebs.length };
     for (const s of subwebs) c[s.category] = (c[s.category] ?? 0) + 1;
     return c;
-  }, []);
+  }, [subwebs]);
+  const categories = SUBWEB_CATEGORIES.filter((c) => counts[c]);
 
   const structuredData = {
     '@context': 'https://schema.org',
@@ -179,7 +190,7 @@ const Subwebs: React.FC = () => {
               <div className="text-sm text-slate-400">Live sites</div>
             </div>
             <div>
-              <div className="text-3xl font-bold">{SUBWEB_CATEGORIES.length}</div>
+              <div className="text-3xl font-bold">{categories.length}</div>
               <div className="text-sm text-slate-400">Categories</div>
             </div>
             <div>
@@ -193,7 +204,7 @@ const Subwebs: React.FC = () => {
       {/* Filters */}
       <div className="sticky top-20 z-20 border-b border-slate-200 bg-white/85 backdrop-blur">
         <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3 sm:px-6 lg:px-8">
-          {(['All', ...SUBWEB_CATEGORIES] as Filter[]).map((f) => (
+          {(['All', ...categories] as Filter[]).map((f) => (
             <button
               key={f}
               type="button"
