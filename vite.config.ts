@@ -18,37 +18,39 @@ export default defineConfig(({ mode, isSsrBuild }) => {
         // prerender bundle (vite build --ssr).
         !isSsrBuild && VitePWA({
           registerType: 'autoUpdate',
-          includeAssets: ['favicon.png', 'robots.txt', 'shopify.png'],
+          includeAssets: ['favicon.png', 'robots.txt'],
           workbox: {
             // Pages are prerendered per route, so page loads must come from
             // the server, not from a cached copy of the home page.
             navigateFallback: null,
             // Never precache HTML: a cached index.html made returning visitors
             // see an old homepage after a deploy. Pages always come from the
-            // network; only the hashed JS and CSS files are cached.
-            globPatterns: ['**/*.{js,css}'],
-            globIgnores: ['**/*.html'],
+            // network; only the hashed JS and CSS files are cached, plus the
+            // small page shown when there is no connection.
+            globPatterns: ['**/*.{js,css}', 'offline.html'],
+            runtimeCaching: [{
+              urlPattern: ({ request }) => request.mode === 'navigate',
+              handler: 'NetworkOnly',
+              options: { precacheFallback: { fallbackURL: 'offline.html' } },
+            }],
             cleanupOutdatedCaches: true,
           },
+          // The public site's app. The admin has its own manifest in
+          // public/admin.webmanifest, linked by scripts/prerender.js.
           manifest: {
-            name: 'wbify Admin',
+            id: '/',
+            name: 'wbify Creative Studio',
             short_name: 'wbify',
-            description: 'wbify Creative Studio Admin Dashboard',
+            description: 'Expert Shopify & Web Services',
             theme_color: '#0f172a',
             background_color: '#ffffff',
             display: 'standalone',
-            start_url: '/admin/dashboard',
+            start_url: '/',
+            scope: '/',
             icons: [
-              {
-                src: 'shopify.png', // Using existing image as placeholder
-                sizes: '192x192',
-                type: 'image/png'
-              },
-              {
-                src: 'shopify.png',
-                sizes: '512x512',
-                type: 'image/png'
-              }
+              { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+              { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+              { src: '/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
             ]
           }
         })

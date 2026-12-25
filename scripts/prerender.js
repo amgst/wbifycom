@@ -128,7 +128,11 @@ async function main() {
     // 1. Shells that don't need React rendering. Written first so the
     //    /admin and fallback rewrites in vercel.json always have a target.
     writeFile(path.join(DIST, 'spa.html'), buildPage(template, {}));
-    writeFile(path.join(DIST, 'admin-app.html'), buildPage(template, {
+    //    The admin links its own manifest so it installs as a separate app.
+    const siteManifest = 'href="/manifest.webmanifest"';
+    if (!template.includes(siteManifest)) throw new Error('manifest link not found in dist/index.html');
+    const adminTemplate = template.replace(siteManifest, 'href="/admin.webmanifest"');
+    writeFile(path.join(DIST, 'admin-app.html'), buildPage(adminTemplate, {
         head: '<title>wbify Admin</title>\n  <meta name="robots" content="noindex, nofollow" />',
         appHtml: '',
     }));
