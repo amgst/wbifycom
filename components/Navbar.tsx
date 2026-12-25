@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Rocket } from 'lucide-react';
 import { useSettings } from './SettingsProvider';
+import InstallAppButton from './InstallAppButton';
 
 interface NavLink {
   name: string;
@@ -152,6 +153,10 @@ const Navbar: React.FC = () => {
                 )}
               </div>
             ))}
+            <InstallAppButton
+              className="w-full flex items-center gap-2 px-3 py-2 rounded-md text-base text-gray-600 hover:text-slate-900 hover:bg-gray-50"
+              hintClassName="px-3 py-2 text-sm text-gray-600"
+            />
             <div className="px-3 py-3">
               <Link
                 to="/start-project"
