@@ -40,6 +40,7 @@ const DATA_FOR_ROUTE = {
     '/shop': ['products'],
     '/websites-for-sale': ['readySites'],
     '/tools': ['tools'],
+    '/subwebs': ['subwebs'],
 };
 
 const SAFE_SEGMENT = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;

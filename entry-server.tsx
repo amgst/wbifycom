@@ -12,6 +12,7 @@ import { getPortfolios } from './lib/portfolioService';
 import { getProducts } from './lib/productsService';
 import { getReadySites } from './lib/readySitesService';
 import { getTools } from './lib/toolsService';
+import { getSavedSubwebs } from './lib/subwebsService';
 
 export interface RenderResult {
     html: string;
@@ -60,4 +61,5 @@ export const loaders = {
     products: () => getProducts(),
     readySites: () => getReadySites(),
     tools: () => getTools(),
+    subwebs: () => getSavedSubwebs(),
 };

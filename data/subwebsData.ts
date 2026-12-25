@@ -12,10 +12,14 @@ export interface Subweb {
   accent: string;
   /** False when the site sends X-Frame-Options / frame-ancestors and can't be previewed live. */
   embeddable?: boolean;
+  /** Kept in the admin list but not shown on the public page. */
+  hidden?: boolean;
 }
 
 export const SUBWEB_CATEGORIES: SubwebCategory[] = ['Tools', 'Business', 'Food & Events', 'Commerce', 'Workspace'];
 
+// Starting list. Once a change is saved in /admin/subwebs, the saved list in
+// Firestore replaces this one and edits here no longer show on the site.
 export const subwebs: Subweb[] = [
   // Workspace
   { subdomain: 'mail', name: 'WBIFY Mail', tagline: 'Private business email for wbify.com.', category: 'Workspace', accent: 'from-sky-500 to-indigo-600' },
@@ -63,5 +67,17 @@ export const subwebs: Subweb[] = [
   { subdomain: 'page-next', name: 'PageNest', tagline: 'Drag-and-drop page builder for Shopify.', category: 'Commerce', accent: 'from-red-400 to-rose-700' },
   { subdomain: 'pakwebs', name: 'PakWebIndex', tagline: 'Directory of Pakistani online stores by city, category and platform.', category: 'Commerce', accent: 'from-green-700 to-emerald-900' },
 ];
+
+/** Card colours offered in the admin. Taken from the list above so Tailwind generates the classes. */
+export const SUBWEB_ACCENTS = [...new Set(subwebs.map((s) => s.accent))];
+
+/** Accepts "pizza", "pizza.wbify.com" or "https://pizza.wbify.com/"; null if it isn't a wbify.com subdomain. */
+export const parseSubdomain = (input: string): string | null => {
+  const subdomain = input.trim().toLowerCase()
+    .replace(/^https?:\/\//, '')
+    .replace(/\/+$/, '')
+    .replace(/\.wbify\.com$/, '');
+  return /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/.test(subdomain) ? subdomain : null;
+};
 
 export const subwebUrl = (s: Subweb) => `https://${s.subdomain}.wbify.com`;

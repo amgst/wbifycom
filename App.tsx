@@ -30,6 +30,7 @@ import Careers from './pages/Careers';
 import AdminLogin from './pages/admin/Login';
 import AdminDashboard from './pages/admin/Dashboard';
 import AdminTools from './pages/admin/Tools';
+import AdminSubwebs from './pages/admin/Subwebs';
 import AdminPortfolio from './pages/admin/Portfolio';
 import AdminServices from './pages/admin/Services';
 import AdminBlog from './pages/admin/Blog';
@@ -133,6 +134,7 @@ const AppContent: React.FC = () => {
               <Route element={<ProtectedRoute />}>
                 <Route path="dashboard" element={<AdminDashboard />} />
                 <Route path="tools" element={<AdminTools />} />
+                <Route path="subwebs" element={<AdminSubwebs />} />
                 <Route path="portfolio" element={<AdminPortfolio />} />
                 <Route path="print-portfolio" element={<AdminPortfolio key="print" printOnly />} />
                 <Route path="web-registry" element={<AdminWebRegistry />} />
