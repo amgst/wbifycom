@@ -5,7 +5,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import SEO from '../components/SEO';
 import { getInitialData } from '../lib/initialData';
-import { getBlogPostBySlug, BlogPost as BlogPostType } from '../lib/blogService';
+import { getPublicBlogPostBySlug, readingMinutes as minutesToRead, BlogPost as BlogPostType } from '../lib/blogService';
 
 const slugifyHeading = (value: string) =>
     value
@@ -36,10 +36,11 @@ const BlogPost: React.FC = () => {
         const fetchPost = async () => {
             if (slug) {
                 try {
-                    const foundPost = await getBlogPostBySlug(slug);
+                    const foundPost = await getPublicBlogPostBySlug(slug);
                     if (foundPost) {
                         setPost(foundPost);
-                    } else {
+                    } else if (!initialPost?.id.startsWith('pin-')) {
+                        // A post from the posting app came with the page, so a failed refresh keeps it.
                         navigate('/blog');
                     }
                 } catch (error) {
@@ -93,7 +94,7 @@ const BlogPost: React.FC = () => {
         return null;
     }
 
-    const readingMinutes = Math.max(1, Math.ceil(post.content.split(/\s+/).filter(Boolean).length / 220));
+    const readingMinutes = minutesToRead(post);
     const headings = extractHeadings(post.content);
 
     const articleStructuredData = {

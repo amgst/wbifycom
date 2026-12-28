@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, Loader, Search, Sparkles, Tag, User } from 'lucide-react';
-import { getBlogPosts, BlogPost } from '../lib/blogService';
+import { getPublicBlogPosts, readingMinutes, BlogPost } from '../lib/blogService';
 import SEO from '../components/SEO';
 import { getInitialData } from '../lib/initialData';
 
@@ -15,7 +15,7 @@ const Blog: React.FC = () => {
     useEffect(() => {
         const fetchPosts = async () => {
             try {
-                const fetchedPosts = await getBlogPosts(true);
+                const fetchedPosts = await getPublicBlogPosts();
                 setPosts(fetchedPosts);
             } catch (error) {
                 console.error('Error fetching blog posts:', error);
@@ -142,7 +142,7 @@ const Blog: React.FC = () => {
                                             <User size={14} />
                                             {featuredPost.author}
                                         </span>
-                                        <span>{Math.max(1, Math.ceil(featuredPost.content.split(/\s+/).filter(Boolean).length / 220))} min read</span>
+                                        <span>{readingMinutes(featuredPost)} min read</span>
                                     </div>
                                     <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4 tracking-tight">
                                         <Link to={`/blog/${featuredPost.slug}`} className="hover:text-blue-600 transition-colors">
