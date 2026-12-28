@@ -4,6 +4,7 @@ import { Send, ArrowLeft, Loader2 } from 'lucide-react';
 import ReCAPTCHA from 'react-google-recaptcha';
 import { submitInquiry } from '../lib/inquiryService';
 import SEO from '../components/SEO';
+import { formatPackagePrice, shopifyPackages } from '../data/shopifyPackages';
 
 interface FormData {
     name: string;
@@ -41,6 +42,10 @@ const ProjectInquiry: React.FC = () => {
         additionalInfo: ''
     });
 
+    // Set by the package buttons on /shopify (?package=pro).
+    const [packageId, setPackageId] = useState<string | null>(null);
+    const chosenPackage = formData.serviceType === 'shopify' ? shopifyPackages.find(p => p.id === packageId) : undefined;
+
     const [submitted, setSubmitted] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
@@ -50,6 +55,11 @@ const ProjectInquiry: React.FC = () => {
         setFormData(prev => ({ ...prev, serviceType }));
     }, [serviceType]);
 
+    // Read after mount, because the prerendered page has no query string.
+    useEffect(() => {
+        setPackageId(searchParams.get('package'));
+    }, [searchParams]);
+
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
@@ -58,13 +68,17 @@ const ProjectInquiry: React.FC = () => {
             return;
         }
 
-        console.log('Inquiry submission started', formData);
+        const inquiry = chosenPackage
+            ? { ...formData, additionalInfo: `Package: ${chosenPackage.name} (${formatPackagePrice(chosenPackage.price)})\n\n${formData.additionalInfo}`.slice(0, 5000) }
+            : formData;
+
+        console.log('Inquiry submission started', inquiry);
         setIsSubmitting(true);
         try {
             // Save to Firestore
             console.log('Saving to Firestore...');
             await submitInquiry({
-                ...formData,
+                ...inquiry,
                 leadSource: (searchParams.get('utm_source') || (searchParams.get('funnel') === 'project-start' ? 'Project funnel' : 'Project inquiry')).slice(0, 100),
                 campaign: (searchParams.get('utm_campaign') || '').slice(0, 100)
             });
@@ -83,7 +97,7 @@ const ProjectInquiry: React.FC = () => {
                     },
                     body: JSON.stringify({
                         type: 'inquiry',
-                        data: formData,
+                        data: inquiry,
                         recaptchaToken: recaptchaToken
                     }),
                     signal: controller.signal
@@ -188,6 +202,13 @@ const ProjectInquiry: React.FC = () => {
                     <p className="text-gray-600 mb-8">
                         Tell us about your project and we'll provide a custom quote within 24 hours.
                     </p>
+
+                    {chosenPackage && (
+                        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-green-200 bg-green-50 px-5 py-4">
+                            <p className="text-slate-900">Your package: <strong>{chosenPackage.name}, {formatPackagePrice(chosenPackage.price)}</strong></p>
+                            <Link to={{ pathname: '/shopify', search: searchParams.toString(), hash: 'pricing' }} className="text-sm font-semibold text-green-800 underline">Change package</Link>
+                        </div>
+                    )}
 
                     <form onSubmit={handleSubmit} className="space-y-6">
                         {/* Basic Info */}
