@@ -46,8 +46,8 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({ isOpen = false, onClose }) 
     ];
 
     const sidebarClasses = `
-        bg-slate-900 text-white min-h-screen flex flex-col
-        fixed md:static inset-y-0 left-0 z-50 w-64 transform transition-transform duration-300 ease-in-out
+        bg-slate-900 text-white h-screen flex flex-col shrink-0
+        fixed md:sticky top-0 left-0 z-50 w-56 transform transition-transform duration-300 ease-in-out
         ${isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
     `;
 
@@ -62,8 +62,8 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({ isOpen = false, onClose }) 
             )}
 
             <div className={sidebarClasses}>
-                <div className="p-6 border-b border-slate-800 flex items-center justify-between">
-                    <div className="flex items-center gap-2 font-bold text-xl">
+                <div className="h-16 px-5 shrink-0 border-b border-slate-800 flex items-center justify-between">
+                    <div className="flex items-center gap-2 font-bold text-lg">
                         <span>Wbify Admin</span>
                     </div>
                     {/* Mobile Close Button */}
@@ -75,49 +75,49 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({ isOpen = false, onClose }) 
                     </button>
                 </div>
 
-                <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
+                <nav className="flex-1 min-h-0 px-3 py-2 space-y-0.5 overflow-y-auto">
                     {menuItems.map((item) => (
                         <Link
                             key={item.path}
                             to={item.path}
                             onClick={() => onClose && onClose()} // Close sidebar on navigation on mobile
-                            className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${isActive(item.path)
+                            className={`flex items-center gap-2.5 px-3 py-2.5 md:py-1.5 rounded-md text-sm transition-colors ${isActive(item.path)
                                 ? 'bg-blue-600 text-white'
                                 : 'text-slate-400 hover:bg-slate-800 hover:text-white'
                                 }`}
                         >
-                            <item.icon size={20} />
+                            <item.icon size={16} />
                             <span className="font-medium">{item.name}</span>
                         </Link>
                     ))}
                 </nav>
 
-                <div className="p-4 border-t border-slate-800 space-y-2">
+                <div className="px-3 py-2 shrink-0 border-t border-slate-800 space-y-0.5">
                     {permission === 'default' && (
                         <button
                             onClick={requestPermission}
-                            className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-yellow-400 hover:bg-slate-800 hover:text-yellow-300 transition-colors"
+                            className="w-full flex items-center gap-2.5 px-3 py-2.5 md:py-1.5 rounded-md text-sm text-yellow-400 hover:bg-slate-800 hover:text-yellow-300 transition-colors"
                         >
-                            <Bell size={20} />
+                            <Bell size={16} />
                             <span className="font-medium">Enable Alerts</span>
                         </button>
                     )}
                     <InstallAppButton
-                        className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors"
-                        hintClassName="px-4 py-2 text-sm text-slate-400"
+                        className="w-full flex items-center gap-2.5 px-3 py-2.5 md:py-1.5 rounded-md text-sm text-slate-400 hover:bg-slate-800 hover:text-white transition-colors [&_svg]:h-4 [&_svg]:w-4"
+                        hintClassName="px-3 py-1.5 text-xs text-slate-400"
                     />
                     <Link
                         to="/"
-                        className="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-colors"
+                        className="flex items-center gap-2.5 px-3 py-2.5 md:py-1.5 rounded-md text-sm text-slate-400 hover:bg-slate-800 hover:text-white transition-colors"
                     >
-                        <Globe size={20} />
+                        <Globe size={16} />
                         <span className="font-medium">View Website</span>
                     </Link>
                     <button
                         onClick={handleLogout}
-                        className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-red-400 hover:bg-red-900/20 transition-colors"
+                        className="w-full flex items-center gap-2.5 px-3 py-2.5 md:py-1.5 rounded-md text-sm text-red-400 hover:bg-red-900/20 transition-colors"
                     >
-                        <LogOut size={20} />
+                        <LogOut size={16} />
                         <span className="font-medium">Logout</span>
                     </button>
                 </div>
