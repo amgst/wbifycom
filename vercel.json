@@ -16,7 +16,9 @@
         { "source": "/home-v2", "destination": "/spa" },
         { "source": "/funnel-preview", "destination": "/spa" },
         { "source": "/ai-preview", "destination": "/spa" },
-        { "source": "/blog/:slug", "destination": "/spa" },
+        { "source": "/blog/:slug", "destination": "/api/blog-posts?view=page&slug=:slug" },
+        { "source": "/blog-images/:id", "destination": "/api/blog-posts?view=image&id=:id" },
+        { "source": "/sitemap-posts.xml", "destination": "/api/blog-posts?view=sitemap" },
         { "source": "/service/:id", "destination": "/spa" },
         { "source": "/shop/:id", "destination": "/spa" }
     ],

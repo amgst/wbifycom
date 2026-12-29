@@ -5,3 +5,4 @@ Disallow: /admin
 Disallow: /api/
 
 Sitemap: https://www.wbify.com/sitemap.xml
+Sitemap: https://www.wbify.com/sitemap-posts.xml

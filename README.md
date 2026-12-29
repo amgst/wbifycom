@@ -18,3 +18,9 @@ View your app in AI Studio: https://ai.studio/apps/drive/1t553fuwsVNdnPch5J0J9Hc
 2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
 3. Run the app:
    `npm run dev`
+
+## Blog posts from the posting app
+
+Besides the posts written in `/admin/blog`, the blog shows posts approved in Wbify's posting app
+(`api/blog-posts.ts`). Set `POSTS_SOURCE_URL` in Vercel to that app's address, without a slash at
+the end. Without it, or when the app doesn't answer, only the `/admin/blog` posts show.
