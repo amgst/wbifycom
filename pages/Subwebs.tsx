@@ -165,6 +165,7 @@ const Subwebs: React.FC = () => {
         title="Subwebs — Live Apps & Websites on wbify.com | Wbify"
         description="Explore live web apps and websites built by Wbify: tools, business sites, restaurant systems, e-commerce and workspace apps — all running on wbify.com subdomains."
         canonical="/subwebs"
+        noindex
         structuredData={structuredData}
       />
 
