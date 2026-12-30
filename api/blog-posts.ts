@@ -6,6 +6,8 @@
 //   /blog/x                       the post's page as real HTML, for posts that weren't
 //                                 built with the site (rewritten to ?view=page&slug=x)
 //   /blog-images/<id>.png         a post's picture (rewritten to ?view=image&id=<id>)
+//   /pinterest.xml                the daily pins, as the RSS feed Pinterest reads
+//   /pin-images/<id>.png          a pin's picture (rewritten to ?view=pin-image&id=<id>)
 //   /sitemap-posts.xml            these posts' addresses (rewritten to ?view=sitemap)
 //
 // Needs POSTS_SOURCE_URL in the Vercel project (the app's address). Without it, or when
@@ -159,14 +161,31 @@ async function sendPage(req: any, res: any, slug: string) {
     return res.status(200).send(renderPage(shell, post));
 }
 
-async function sendImage(res: any, id: string) {
+async function sendImage(res: any, folder: 'covers' | 'pins', id: string) {
     if (!source() || !ID.test(id)) return res.status(404).send('Not found');
-    const image = await fetchSource(`/covers/${id}.png`);
+    const image = await fetchSource(`/${folder}/${id}.png`);
     if (!image.ok) return res.status(404).send('Not found');
     res.setHeader('Content-Type', 'image/png');
     // The address changes (?v=) whenever the picture might.
     res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000');
     return res.status(200).send(Buffer.from(await image.arrayBuffer()));
+}
+
+// Pinterest only takes a feed that is on the claimed site, with links to that site. The
+// app picks the pins; here their pictures get addresses on this site.
+async function sendPins(req: any, res: any) {
+    if (!source()) return res.status(404).send('Not found');
+    // Passing on who is asking lets the app show when Pinterest last read the feed.
+    const feed = await fetch(`${source()}/pinterest/feed.xml?site=1`, {
+        signal: AbortSignal.timeout(20000),
+        headers: { 'User-Agent': String(req.headers?.['user-agent'] || 'wbify.com') },
+    });
+    if (!feed.ok) throw new Error(`pins source answered ${feed.status}`);
+    const xml = (await feed.text()).replace(/https?:\/\/[^\s"<>]+\/pins\/([a-z0-9-]+\.png)/g, `${SITE}/pin-images/$1`);
+    res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('X-Robots-Tag', 'noindex');
+    return res.status(200).send(xml);
 }
 
 export default async function handler(req: any, res: any) {
@@ -175,7 +194,9 @@ export default async function handler(req: any, res: any) {
     const view = param('view');
     try {
         if (view === 'page') return await sendPage(req, res, param('slug'));
-        if (view === 'image') return await sendImage(res, param('id').replace(/\.png$/, ''));
+        if (view === 'image') return await sendImage(res, 'covers', param('id').replace(/\.png$/, ''));
+        if (view === 'pin-image') return await sendImage(res, 'pins', param('id').replace(/\.png$/, ''));
+        if (view === 'pins') return await sendPins(req, res);
         if (view === 'sitemap') {
             const posts = await loadList();
             res.setHeader('Content-Type', 'application/xml; charset=utf-8');
