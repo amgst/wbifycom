@@ -18,6 +18,8 @@
         { "source": "/ai-preview", "destination": "/spa" },
         { "source": "/blog/:slug", "destination": "/api/blog-posts?view=page&slug=:slug" },
         { "source": "/blog-images/:id", "destination": "/api/blog-posts?view=image&id=:id" },
+        { "source": "/pinterest.xml", "destination": "/api/blog-posts?view=pins" },
+        { "source": "/pin-images/:id", "destination": "/api/blog-posts?view=pin-image&id=:id" },
         { "source": "/sitemap-posts.xml", "destination": "/api/blog-posts?view=sitemap" },
         { "source": "/service/:id", "destination": "/spa" },
         { "source": "/shop/:id", "destination": "/spa" }
